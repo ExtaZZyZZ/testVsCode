@@ -1,0 +1,100 @@
+{
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Build STM32 Project",
+            "command": "make",
+            "args": [
+                "-j4"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build STM32 project using Makefile"
+        },
+        {
+            "type": "shell",
+            "label": "Clean STM32 Project",
+            "command": "make",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Clean STM32 build files"
+        },
+        {
+            "type": "shell",
+            "label": "Rebuild STM32 Project",
+            "command": "make",
+            "args": [
+                "clean",
+                "&&",
+                "make",
+                "-j4"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Clean and rebuild STM32 project"
+        },
+        {
+            "type": "shell",
+            "label": "Flash STM32 (ST-Link)",
+            "command": "STM32_Programmer_CLI",
+            "args": [
+                "-c",
+                "port=SWD",
+                "-w",
+                "build/blink_f103.hex",
+                "-v",
+                "-rst"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Flash firmware to STM32 via ST-Link"
+        },
+        {
+            "type": "shell",
+            "label": "Build and Flash STM32",
+            "dependsOn": [
+                "Build STM32 Project",
+                "Flash STM32 (ST-Link)"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "detail": "Build and flash firmware to STM32"
+        },
+        {
+            "type": "shell",
+            "label": "Erase STM32",
+            "command": "STM32_Programmer_CLI",
+            "args": [
+                "-c",
+                "port=SWD",
+                "-e",
+                "all"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Erase all flash memory"
+        }
+    ],
+    "version": "2.0.0"
+}

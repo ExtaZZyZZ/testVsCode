@@ -1,0 +1,7 @@
+{
+    "task.quickOpen.skip": false,
+    "task.quickOpen.showAll": true,
+    "task.quickOpen.detail": true,
+    "task.autoDetect": "on",
+    "cortex-debug.variableUseNaturalFormat": true
+}
